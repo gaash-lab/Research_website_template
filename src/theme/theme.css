@@ -1,0 +1,36 @@
+/* Theme tokens: update these variables to change colors, spacing, fonts, or button styles globally. */
+:root {
+  /* Core colors */
+  --color-primary: #2a2f6c;
+  --color-accent: #4a56c9;
+  --color-accent-secondary: #10b981;
+  --color-card: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-background: #f4f6fb;
+  --color-text: #1f2335;
+  --color-text-muted: #5f6a80;
+  --color-border: #e2e8f0;
+
+  /* Typography */
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  /* Spacing */
+  --space-gutter: 1.5rem;
+  --space-section: 4rem;
+  --space-card: 1.25rem;
+
+  /* Buttons */
+  --button-primary-background: linear-gradient(135deg, #2f3ea8, #1e2a78);
+  --button-primary-color: #ffffff;
+  --button-primary-hover: rgba(20, 30, 60, 0.85);
+  --button-ghost-background: transparent;
+  --button-ghost-color: var(--color-primary);
+  --button-ghost-border: 1px solid #d1d5db;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+}

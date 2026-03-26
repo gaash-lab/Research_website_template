@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import '../styles/authorsCitation.css';
+import { citationContent } from '../constants/citationConstants';
+
+function AuthorsCitation() {
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState(false);
+  const { description, snippet } = citationContent;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+      setError(true);
+
+      setTimeout(() => {
+        setError(false);
+      }, 2000);
+    }
+  };
+
+  return (
+    <section id="authors-citation" className="content-section">
+      <div className="section-container">
+        <h2 className="section-title">{citationContent.title}</h2>
+
+        <div className="citation-section">
+          <p>{description}</p>
+
+          <div className="citation-block">
+            <div className="code-container">
+
+              <button
+                className={`copy-button-corner ${
+                  copied ? 'copied' : error ? 'copy-error' : ''
+                }`}
+                onClick={handleCopy}
+                aria-label="Copy citation"
+              >
+                {copied ? (
+                  <svg
+                    className="check-icon"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20.3 7.7l-1.4-1.4z" />
+                  </svg>
+                ) : (
+                  <svg
+                    className="copy-icon"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v12h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14h13c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+                  </svg>
+                )}
+              </button>
+
+              <pre>
+                <code>{snippet}</code>
+              </pre>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default AuthorsCitation;
